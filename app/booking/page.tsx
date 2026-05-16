@@ -123,8 +123,8 @@ export default function Booking() {
     return (
       <>
         <Toast toast={toast} onClose={hideToast} />
-        <section className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-32 pb-16">
-          <div className="container mx-auto px-4">
+        <section className="min-h-screen bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-24 sm:pt-32 pb-12 sm:pb-16">
+          <div className="container mx-auto px-4 sm:px-6">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -191,17 +191,17 @@ export default function Booking() {
   return (
     <>
       <Toast toast={toast} onClose={hideToast} />
-      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-32 pb-16">
-        <div className="container mx-auto px-4">
+      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-24 sm:pt-32 pb-12 sm:pb-16">
+        <div className="container mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
               Book Your Appointment
             </h1>
-            <p className="text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600">
               Schedule your visit in just a few simple steps
             </p>
           </motion.div>
@@ -210,11 +210,11 @@ export default function Booking() {
 
       <Section>
         <div className="max-w-4xl mx-auto">
-          <div className="mb-8">
+          <div className="mb-6 sm:mb-8">
             <div className="flex items-center justify-between">
               {['service', 'date', 'details', 'confirmation'].map((s, index) => (
                 <div key={s} className="flex items-center flex-1">
-                  <div className={`flex items-center justify-center w-10 h-10 rounded-full ${
+                  <div className={`flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-full text-sm sm:text-base ${
                     step === s || (s === 'confirmation' && isSubmitted)
                       ? 'bg-primary-600 text-white'
                       : index < ['service', 'date', 'details', 'confirmation'].indexOf(step)
@@ -222,13 +222,13 @@ export default function Booking() {
                       : 'bg-gray-200 text-gray-600'
                   }`}>
                     {index < ['service', 'date', 'details', 'confirmation'].indexOf(step) || s === step ? (
-                      <CheckCircle2 className="h-5 w-5" />
+                      <CheckCircle2 className="h-4 w-4 sm:h-5 sm:w-5" />
                     ) : (
-                      <span className="text-sm font-medium">{index + 1}</span>
+                      <span className="text-xs sm:text-sm font-medium">{index + 1}</span>
                     )}
                   </div>
                   {index < 3 && (
-                    <div className={`flex-1 h-1 mx-2 ${
+                    <div className={`flex-1 h-0.5 sm:h-1 mx-1 sm:mx-2 ${
                       index < ['service', 'date', 'details', 'confirmation'].indexOf(step)
                         ? 'bg-primary-600'
                         : 'bg-gray-200'
@@ -237,7 +237,7 @@ export default function Booking() {
                 </div>
               ))}
             </div>
-            <div className="flex justify-between mt-2 text-xs text-gray-600">
+            <div className="flex justify-between mt-2 text-[10px] sm:text-xs text-gray-600">
               <span>Service</span>
               <span>Date & Time</span>
               <span>Details</span>
@@ -253,10 +253,10 @@ export default function Booking() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-6">
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
                   Select a Service
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   {SERVICES.map((service) => (
                     <Card
                       key={service.id}
@@ -298,11 +298,11 @@ export default function Booking() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-6">
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
                   Select Date & Time
                 </h2>
 
-                <div className="mb-6">
+                <div className="mb-4 sm:mb-6">
                   <label className="block text-sm font-medium text-gray-700 mb-2">
                     Select Date
                   </label>
@@ -316,11 +316,11 @@ export default function Booking() {
                 </div>
 
                 {selectedDate && (
-                  <div className="mb-6">
+                  <div className="mb-4 sm:mb-6">
                     <label className="block text-sm font-medium text-gray-700 mb-2">
                       Select Time
                     </label>
-                    <div className="grid grid-cols-3 md:grid-cols-5 gap-2">
+                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">
                       {timeSlots.map((time) => (
                         <button
                           key={time}
@@ -354,13 +354,13 @@ export default function Booking() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-6">
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
                   Your Details
                 </h2>
 
                 <Card>
-                  <CardContent className="pt-6">
-                    <form onSubmit={handleDetailsSubmit} className="space-y-4">
+                  <CardContent className="pt-4 sm:pt-6">
+                    <form onSubmit={handleDetailsSubmit} className="space-y-3 sm:space-y-4">
                       <div>
                         <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
                           Full Name *
@@ -415,12 +415,12 @@ export default function Booking() {
                         />
                       </div>
 
-                      <div className="flex justify-between pt-4">
-                        <Button variant="outline" type="button" onClick={handleBack}>
+                      <div className="flex flex-col sm:flex-row justify-between gap-3 pt-4">
+                        <Button variant="outline" type="button" onClick={handleBack} className="w-full sm:w-auto order-2 sm:order-1">
                           <ArrowLeft className="mr-2 h-4 w-5" />
                           Back
                         </Button>
-                        <Button type="submit">
+                        <Button type="submit" className="w-full sm:w-auto order-1 sm:order-2">
                           Continue
                           <ArrowRight className="ml-2 h-4 w-5" />
                         </Button>
@@ -438,13 +438,13 @@ export default function Booking() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }}
               >
-                <h2 className="text-2xl font-display font-bold text-gray-900 mb-6">
+                <h2 className="text-xl sm:text-2xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
                   Confirm Your Appointment
                 </h2>
 
                 <Card>
-                  <CardContent className="pt-6">
-                    <div className="space-y-4 mb-6">
+                  <CardContent className="pt-4 sm:pt-6">
+                    <div className="space-y-3 sm:space-y-4 mb-4 sm:mb-6">
                       <div className="flex items-center space-x-3">
                         <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary-100">
                           <Calendar className="h-5 w-5 text-primary-600" />
@@ -484,12 +484,12 @@ export default function Booking() {
                       </div>
                     </div>
 
-                    <div className="flex justify-between pt-4 border-t">
-                      <Button variant="outline" onClick={handleBack} disabled={isSubmitting}>
+                    <div className="flex flex-col sm:flex-row justify-between gap-3 pt-4 border-t">
+                      <Button variant="outline" onClick={handleBack} disabled={isSubmitting} className="w-full sm:w-auto order-2 sm:order-1">
                         <ArrowLeft className="mr-2 h-4 w-5" />
                         Back
                       </Button>
-                      <Button onClick={handleConfirm} disabled={isSubmitting}>
+                      <Button onClick={handleConfirm} disabled={isSubmitting} className="w-full sm:w-auto order-1 sm:order-2">
                         {isSubmitting ? (
                           <>
                             <Loader2 className="mr-2 h-4 w-5 animate-spin" />

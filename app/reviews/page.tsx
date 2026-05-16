@@ -18,25 +18,25 @@ export default function Reviews() {
 
   return (
     <>
-      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-32 pb-16">
-        <div className="container mx-auto px-4">
+      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-24 sm:pt-32 pb-12 sm:pb-16">
+        <div className="container mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="inline-flex items-center space-x-2 bg-white rounded-full px-4 py-2 shadow-sm mb-6">
-              <Star className="h-4 w-4 text-yellow-400 fill-yellow-400" />
-              <span className="text-sm font-medium text-gray-700">
+            <div className="inline-flex items-center space-x-2 bg-white rounded-full px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm mb-4 sm:mb-6">
+              <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-yellow-400 fill-yellow-400" />
+              <span className="text-xs sm:text-sm font-medium text-gray-700">
                 {BUSINESS_INFO.rating} from {BUSINESS_INFO.reviewCount} reviews
               </span>
             </div>
 
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
               What Our Patients Say
             </h1>
-            <p className="text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600">
               Real reviews from real patients about their experience at Sydney Dental Aesthetics and Implants.
             </p>
           </motion.div>
@@ -44,16 +44,16 @@ export default function Reviews() {
       </section>
 
       <Section>
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
             Patient Themes
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             The qualities our patients consistently mention in their reviews
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-16">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-10 sm:mb-16">
           {themes.map((theme, index) => (
             <motion.div
               key={theme.name}
@@ -75,15 +75,15 @@ export default function Reviews() {
         </div>
 
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
             Recent Reviews
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Hear directly from our patients about their experience
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {TESTIMONIALS.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}
@@ -143,9 +143,9 @@ export default function Reviews() {
 
       <Section variant="light">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-display font-bold text-gray-900 mb-4">
+          <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-8 md:p-12">
+            <div className="text-center mb-6 sm:mb-8">
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
                 Overall Rating
               </h2>
               <div className="flex items-center justify-center space-x-2 mb-4">
@@ -201,13 +201,13 @@ export default function Reviews() {
 
       <Section variant="accent">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
             Share Your Experience
           </h2>
-          <p className="text-lg text-gray-600 mb-8">
+          <p className="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8">
             Had a great experience? We'd love to hear from you.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Button size="lg" asChild>
               <a href="/contact">
                 Leave a Review

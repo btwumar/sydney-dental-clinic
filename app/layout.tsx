@@ -17,6 +17,13 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+};
+
 export const metadata: Metadata = {
   title: 'Sydney Dental Aesthetics and Implants | Premium Dental Care',
   description: 'Expert dental implants and cosmetic dentistry in Sydney CBD. Dr Dean Licenblat, Head Lecturer of the Australasian Implant Academy. Book your consultation today.',
@@ -36,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-AU">
+    <html lang="en-AU" className="scroll-smooth">
       <head>
         <link rel="canonical" href={`https://${BUSINESS_INFO.website}`} />
         <script
@@ -74,10 +81,11 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased safe-area-top`}>
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <div className="safe-area-bottom" />
       </body>
     </html>
   );

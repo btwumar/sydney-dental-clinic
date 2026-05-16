@@ -11,47 +11,47 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 export default function Home() {
   return (
     <>
-      <section className="relative min-h-screen flex items-center bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-20">
-        <div className="container mx-auto px-4">
+      <section className="relative min-h-[85vh] md:min-h-screen flex items-center bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-20 md:pt-20">
+        <div className="container mx-auto px-4 sm:px-6">
           <div className="max-w-4xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="inline-flex items-center space-x-2 bg-white rounded-full px-4 py-2 shadow-sm mb-6">
-                <Star className="h-4 w-4 text-yellow-400 fill-yellow-400" />
-                <span className="text-sm font-medium text-gray-700">
+              <div className="inline-flex items-center space-x-2 bg-white rounded-full px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm mb-4 sm:mb-6">
+                <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-yellow-400 fill-yellow-400" />
+                <span className="text-xs sm:text-sm font-medium text-gray-700">
                   {BUSINESS_INFO.rating} from {BUSINESS_INFO.reviewCount} reviews
                 </span>
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-display font-bold text-gray-900 mb-6 leading-tight">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-gray-900 mb-4 sm:mb-6 leading-tight">
                 Transform Your Smile with
-                <span className="text-primary-600 block mt-2">
+                <span className="text-primary-600 block mt-1 sm:mt-2">
                   World-Class Dental Care
                 </span>
               </h1>
 
-              <p className="text-lg md:text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+              <p className="text-base sm:text-lg md:text-xl text-gray-600 mb-6 sm:mb-8 max-w-2xl mx-auto px-2">
                 Expert dental implants and cosmetic dentistry in Sydney CBD.
                 Led by Dr Dean Licenblat, Head Lecturer of the Australasian Implant Academy.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Button size="lg" asChild>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <Button size="lg" className="w-full sm:w-auto" asChild>
                   <Link href="/booking">
                     <Calendar className="mr-2 h-5 w-5" />
                     Book Appointment
                   </Link>
                 </Button>
-                <Button variant="outline" size="lg" asChild>
+                <Button variant="outline" size="lg" className="w-full sm:w-auto" asChild>
                   <a href={`tel:${BUSINESS_INFO.phone}`}>
                     <Phone className="mr-2 h-5 w-5" />
                     Call Now
                   </a>
                 </Button>
-                <Button variant="ghost" size="lg" asChild>
+                <Button variant="ghost" size="lg" className="w-full sm:w-auto" asChild>
                   <Link href="/services">
                     View Services
                     <ArrowRight className="ml-2 h-5 w-5" />
@@ -62,20 +62,20 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent" />
+        <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-24 bg-gradient-to-t from-white to-transparent" />
       </section>
 
       <Section variant="light">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
             Why Choose Us
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Experience dental care that combines precision, artistry, and genuine patient comfort
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {[
             {
               icon: Sparkles,
@@ -122,16 +122,16 @@ export default function Home() {
       </Section>
 
       <Section>
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
             Our Services
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Comprehensive dental care tailored to your unique needs
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {SERVICES.slice(0, 3).map((service, index) => (
             <motion.div
               key={service.id}
@@ -177,22 +177,22 @@ export default function Home() {
       </Section>
 
       <Section variant="light">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-6">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
               Meet Dr Dean Licenblat
             </h2>
-            <p className="text-lg text-gray-600 mb-4">
+            <p className="text-base sm:text-lg text-gray-600 mb-4">
               As the Head Lecturer of the Australasian Implant Academy (AIA), Dr Licenblat brings unparalleled expertise in implant and cosmetic dentistry to Sydney CBD.
             </p>
             <p className="text-gray-600 mb-6">
               With a focus on precision, artistry, and evidence-based care, Dr Licenblat has helped countless patients achieve their dream smiles. His approach combines advanced techniques with genuine patient comfort, ensuring every visit feels reassuring and professional.
             </p>
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
               <Button asChild>
                 <Link href="/about">
                   Learn More
@@ -234,16 +234,16 @@ export default function Home() {
       </Section>
 
       <Section>
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-12">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
             What Our Patients Say
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Trusted by hundreds of patients across Sydney
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {TESTIMONIALS.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}
@@ -286,13 +286,13 @@ export default function Home() {
 
       <Section variant="accent">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
             Ready to Transform Your Smile?
           </h2>
-          <p className="text-lg text-gray-600 mb-8">
+          <p className="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8">
             Book your consultation today and take the first step towards your perfect smile
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Button size="lg" asChild>
               <Link href="/booking">
                 <Calendar className="mr-2 h-5 w-5" />

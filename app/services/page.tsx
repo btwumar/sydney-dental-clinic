@@ -10,18 +10,18 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/com
 export default function Services() {
   return (
     <>
-      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-32 pb-16">
-        <div className="container mx-auto px-4">
+      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-24 sm:pt-32 pb-12 sm:pb-16">
+        <div className="container mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <h1 className="text-4xl md:text-5xl font-display font-bold text-gray-900 mb-6">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
               Our Services
             </h1>
-            <p className="text-lg text-gray-600">
+            <p className="text-base sm:text-lg text-gray-600">
               Comprehensive dental care tailored to your unique needs, delivered with precision and compassion.
             </p>
           </motion.div>
@@ -30,7 +30,7 @@ export default function Services() {
 
       {SERVICES.map((service, index) => (
         <Section key={service.id} variant={index % 2 === 0 ? 'default' : 'light'}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -97,13 +97,13 @@ export default function Services() {
 
       <Section variant="accent">
         <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
             Ready to Get Started?
           </h2>
-          <p className="text-lg text-gray-600 mb-8">
+          <p className="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8">
             Book a consultation today and let us help you achieve your perfect smile.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
             <Button size="lg" asChild>
               <a href="/booking">
                 <Calendar className="mr-2 h-5 w-5" />
