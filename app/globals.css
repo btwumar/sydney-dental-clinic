@@ -4,7 +4,7 @@
 
 @layer base {
   * {
-    @apply border-gray-200;
+    @apply border-charcoal-200;
   }
 
   html {
@@ -13,7 +13,7 @@
   }
 
   body {
-    @apply bg-white text-gray-900;
+    @apply bg-ivory-100 text-charcoal-800;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior: none;
   }
@@ -22,7 +22,6 @@
     @apply font-display;
   }
 
-  /* Prevent iOS zoom on input focus (16px minimum) */
   input[type="text"],
   input[type="email"],
   input[type="tel"],
@@ -34,19 +33,31 @@
     font-size: 16px !important;
   }
 
-  /* Better touch targets on mobile */
   button, a, [role="button"] {
     min-height: 44px;
     min-width: 44px;
   }
 
-  /* Safe area padding for notched devices */
   .safe-area-bottom {
     padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 
   .safe-area-top {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Subtle grain overlay for texture */
+  .grain-overlay::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.03;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
   }
 }
 
@@ -55,7 +66,6 @@
     text-wrap: balance;
   }
 
-  /* Mobile-first container */
   .container-mobile {
     @apply px-4 mx-auto;
     max-width: 100%;
@@ -71,5 +81,26 @@
     .container-mobile {
       @apply px-8;
     }
+  }
+
+  /* Editorial line decoration */
+  .editorial-line {
+    position: relative;
+  }
+  .editorial-line::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: #c9a96e;
+  }
+
+  /* Elegant separator */
+  .gold-separator {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c9a96e, transparent);
   }
 }

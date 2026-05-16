@@ -9,16 +9,17 @@ import { Card, CardContent } from '@/components/ui/card';
 
 export default function Reviews() {
   const themes = [
-    { name: 'Professional', icon: '👨‍⚕️', color: 'bg-blue-100 text-blue-700' },
-    { name: 'Gentle', icon: '🌸', color: 'bg-pink-100 text-pink-700' },
-    { name: 'Precise', icon: '🎯', color: 'bg-purple-100 text-purple-700' },
-    { name: 'Reassuring', icon: '💚', color: 'bg-green-100 text-green-700' },
-    { name: 'World-Class', icon: '🌟', color: 'bg-yellow-100 text-yellow-700' },
+    { name: 'Professional', icon: '👨‍⚕️' },
+    { name: 'Gentle', icon: '🌸' },
+    { name: 'Precise', icon: '🎯' },
+    { name: 'Reassuring', icon: '💚' },
+    { name: 'World-Class', icon: '🌟' },
   ];
 
   return (
     <>
-      <section className="bg-gradient-to-br from-primary-50 via-white to-accent-50 pt-24 sm:pt-32 pb-12 sm:pb-16">
+      {/* Hero */}
+      <section className="bg-gradient-to-b from-ivory-100 to-ivory-50 pt-24 sm:pt-32 pb-12 sm:pb-16">
         <div className="container mx-auto px-4 sm:px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -26,107 +27,125 @@ export default function Reviews() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl mx-auto text-center"
           >
-            <div className="inline-flex items-center space-x-2 bg-white rounded-full px-3 py-1.5 sm:px-4 sm:py-2 shadow-sm mb-4 sm:mb-6">
-              <Star className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-yellow-400 fill-yellow-400" />
-              <span className="text-xs sm:text-sm font-medium text-gray-700">
+            {/* Rating Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.2, duration: 0.5 }}
+              className="inline-flex items-center space-x-3 bg-white rounded-full px-5 py-2.5 shadow-sm border border-charcoal-100 mb-6"
+            >
+              <div className="flex items-center space-x-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star
+                    key={i}
+                    className={`h-4 w-4 ${
+                      i < Math.floor(BUSINESS_INFO.rating)
+                        ? 'text-gold-500 fill-gold-500'
+                        : 'text-charcoal-200'
+                    }`}
+                  />
+                ))}
+              </div>
+              <span className="text-sm font-medium text-charcoal-700">
                 {BUSINESS_INFO.rating} from {BUSINESS_INFO.reviewCount} reviews
               </span>
-            </div>
+            </motion.div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
+            <p className="text-gold-500 font-medium tracking-widest uppercase text-sm mb-4">
+              Patient Testimonials
+            </p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-charcoal-900 mb-6 tracking-tight leading-tight">
               What Our Patients Say
             </h1>
-            <p className="text-base sm:text-lg text-gray-600">
+            <div className="w-16 h-px bg-gold-500 mx-auto mb-6" />
+            <p className="text-lg sm:text-xl text-charcoal-500 font-light leading-relaxed">
               Real reviews from real patients about their experience at Sydney Dental Aesthetics and Implants.
             </p>
           </motion.div>
         </div>
       </section>
 
-      <Section>
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
+      {/* Theme Badges */}
+      <Section variant="default">
+        <div className="text-center mb-12">
+          <p className="text-gold-500 font-medium tracking-widest uppercase text-sm mb-3">
             Patient Themes
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            The qualities our patients consistently mention in their reviews
           </p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-charcoal-900 mb-4 tracking-tight">
+            What Patients Consistently Mention
+          </h2>
+          <div className="w-16 h-px bg-gold-500 mx-auto" />
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 mb-10 sm:mb-16">
+        <div className="flex flex-wrap justify-center gap-3 mb-16">
           {themes.map((theme, index) => (
             <motion.div
               key={theme.name}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.1, duration: 0.4 }}
             >
-              <Card className="text-center border-none shadow-lg hover:shadow-xl transition-shadow">
-                <CardContent className="pt-6">
-                  <div className={`inline-flex items-center justify-center w-16 h-16 rounded-full ${theme.color} mb-3`}>
-                    <span className="text-2xl">{theme.icon}</span>
-                  </div>
-                  <h3 className="font-semibold text-gray-900">{theme.name}</h3>
-                </CardContent>
-              </Card>
+              <div className="inline-flex items-center space-x-2 bg-ivory-50 border border-gold-200 rounded-full px-5 py-2.5 hover:bg-gold-50 transition-colors duration-300">
+                <span className="text-lg">{theme.icon}</span>
+                <span className="text-sm font-medium text-charcoal-700">{theme.name}</span>
+              </div>
             </motion.div>
           ))}
         </div>
 
+        {/* Review Cards */}
         <div className="text-center mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
+          <p className="text-gold-500 font-medium tracking-widest uppercase text-sm mb-3">
             Recent Reviews
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            Hear directly from our patients about their experience
           </p>
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-charcoal-900 mb-4 tracking-tight">
+            Hear From Our Patients
+          </h2>
+          <div className="w-16 h-px bg-gold-500 mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {TESTIMONIALS.map((testimonial, index) => (
             <motion.div
               key={testimonial.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
             >
-              <Card className="h-full hover:shadow-lg transition-shadow">
+              <Card className="h-full border-charcoal-100 group">
                 <CardContent className="pt-6">
-                  <div className="flex items-center space-x-1 mb-4">
+                  {/* Stars */}
+                  <div className="flex items-center space-x-1 mb-5">
                     {[...Array(testimonial.rating)].map((_, i) => (
                       <Star
                         key={i}
-                        className="h-4 w-4 text-yellow-400 fill-yellow-400"
+                        className="h-4 w-4 text-gold-500 fill-gold-500"
                       />
                     ))}
                   </div>
 
-                  <div className="relative mb-4">
-                    <Quote className="absolute -top-2 -left-2 h-8 w-8 text-primary-200" />
-                    <p className="text-gray-600 italic pl-6">
+                  {/* Quote */}
+                  <div className="relative mb-6">
+                    <Quote className="absolute -top-2 -left-1 h-8 w-8 text-gold-200 opacity-60" />
+                    <p className="text-charcoal-600 leading-relaxed pl-6 text-sm">
                       {testimonial.text}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between">
+                  {/* Author */}
+                  <div className="flex items-center justify-between pt-4 border-t border-charcoal-100">
                     <div>
-                      <p className="font-medium text-gray-900">
+                      <p className="font-semibold text-charcoal-900 text-sm">
                         {testimonial.name}
                       </p>
-                      <p className="text-sm text-gray-500 capitalize">
+                      <p className="text-xs text-charcoal-400 capitalize tracking-wide">
                         {testimonial.theme}
                       </p>
                     </div>
-                    <div className={`inline-flex items-center justify-center w-10 h-10 rounded-full ${
-                      testimonial.theme === 'professional' ? 'bg-blue-100 text-blue-700' :
-                      testimonial.theme === 'gentle' ? 'bg-pink-100 text-pink-700' :
-                      testimonial.theme === 'precise' ? 'bg-purple-100 text-purple-700' :
-                      testimonial.theme === 'reassuring' ? 'bg-green-100 text-green-700' :
-                      'bg-yellow-100 text-yellow-700'
-                    }`}>
-                      <span className="text-lg">
+                    <div className="w-8 h-8 rounded-full bg-gold-50 border border-gold-200 flex items-center justify-center">
+                      <span className="text-sm">
                         {testimonial.theme === 'professional' ? '👨‍⚕️' :
                          testimonial.theme === 'gentle' ? '🌸' :
                          testimonial.theme === 'precise' ? '🎯' :
@@ -141,87 +160,101 @@ export default function Reviews() {
         </div>
       </Section>
 
+      {/* Overall Rating */}
       <Section variant="light">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-white rounded-2xl shadow-lg p-5 sm:p-8 md:p-12">
-            <div className="text-center mb-6 sm:mb-8">
-              <h2 className="text-2xl sm:text-3xl font-display font-bold text-gray-900 mb-3 sm:mb-4">
-                Overall Rating
-              </h2>
-              <div className="flex items-center justify-center space-x-2 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star
-                    key={i}
-                    className={`h-8 w-8 ${
-                      i < Math.floor(BUSINESS_INFO.rating)
-                        ? 'text-yellow-400 fill-yellow-400'
-                        : 'text-gray-300'
-                    }`}
-                  />
-                ))}
-              </div>
-              <p className="text-4xl font-bold text-gray-900 mb-2">
-                {BUSINESS_INFO.rating}
-              </p>
-              <p className="text-gray-600">
-                Based on {BUSINESS_INFO.reviewCount} reviews
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              {[5, 4, 3, 2, 1].map((stars) => (
-              <div key={stars} className="flex items-center space-x-4">
-                <div className="flex items-center space-x-1 w-24">
+          <Card className="border-charcoal-100 shadow-lg">
+            <CardContent className="p-8 sm:p-10 md:p-12">
+              <div className="text-center mb-10">
+                <p className="text-gold-500 font-medium tracking-widest uppercase text-sm mb-3">
+                  Overall Rating
+                </p>
+                <div className="flex items-center justify-center space-x-1.5 mb-4">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`h-4 w-4 ${
-                        i < stars ? 'text-yellow-400 fill-yellow-400' : 'text-gray-300'
+                      className={`h-8 w-8 ${
+                        i < Math.floor(BUSINESS_INFO.rating)
+                          ? 'text-gold-500 fill-gold-500'
+                          : 'text-charcoal-200'
                       }`}
                     />
                   ))}
                 </div>
-                <div className="flex-1 bg-gray-200 rounded-full h-3">
-                  <div
-                    className="bg-yellow-400 h-3 rounded-full"
-                    style={{
-                      width: `${stars === 5 ? 85 : stars === 4 ? 10 : stars === 3 ? 3 : stars === 2 ? 1 : 1}%`,
-                    }}
-                  />
-                </div>
-                <span className="text-sm text-gray-600 w-12 text-right">
-                  {stars === 5 ? 85 : stars === 4 ? 10 : stars === 3 ? 3 : stars === 2 ? 1 : 1}%
-                </span>
+                <p className="text-5xl font-display font-bold text-charcoal-900 mb-2 tracking-tight">
+                  {BUSINESS_INFO.rating}
+                </p>
+                <p className="text-charcoal-500">
+                  Based on {BUSINESS_INFO.reviewCount} reviews
+                </p>
               </div>
-            ))}
-            </div>
-          </div>
+
+              {/* Progress Bars */}
+              <div className="space-y-4">
+                {[5, 4, 3, 2, 1].map((stars) => (
+                  <div key={stars} className="flex items-center space-x-4">
+                    <div className="flex items-center space-x-1 w-24 justify-end">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`h-3.5 w-3.5 ${
+                            i < stars ? 'text-gold-500 fill-gold-500' : 'text-charcoal-200'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <div className="flex-1 bg-charcoal-100 rounded-full h-2">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${stars === 5 ? 85 : stars === 4 ? 10 : stars === 3 ? 3 : stars === 2 ? 1 : 1}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1, delay: 0.3 }}
+                        className="bg-gold-500 h-2 rounded-full"
+                      />
+                    </div>
+                    <span className="text-sm text-charcoal-500 w-12 text-right font-medium">
+                      {stars === 5 ? 85 : stars === 4 ? 10 : stars === 3 ? 3 : stars === 2 ? 1 : 1}%
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
         </div>
       </Section>
 
-      <Section variant="accent">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-gray-900 mb-4 sm:mb-6">
-            Share Your Experience
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 mb-6 sm:mb-8">
-            Had a great experience? We'd love to hear from you.
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
-            <Button size="lg" asChild>
-              <a href="/contact">
-                Leave a Review
-                <ArrowRight className="ml-2 h-4 w-5" />
-              </a>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <a href="/booking">
-                Book Appointment
-              </a>
-            </Button>
-          </div>
+      {/* CTA Section */}
+      <section className="bg-charcoal-800 py-16 sm:py-20 lg:py-24">
+        <div className="container mx-auto px-4 sm:px-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-3xl mx-auto"
+          >
+            <h2 className="text-3xl md:text-4xl font-display font-bold text-ivory-100 mb-6 tracking-tight">
+              Share Your Experience
+            </h2>
+            <p className="text-lg text-charcoal-300 mb-10 leading-relaxed">
+              Had a great experience? We would love to hear from you.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button variant="gold" size="lg" asChild>
+                <a href="/contact">
+                  Leave a Review
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+              <Button variant="outline" size="lg" className="border-charcoal-500 text-ivory-200 hover:bg-charcoal-700" asChild>
+                <a href="/booking">
+                  Book Appointment
+                </a>
+              </Button>
+            </div>
+          </motion.div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

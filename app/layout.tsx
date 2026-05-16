@@ -1,18 +1,20 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Outfit, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { BUSINESS_INFO } from '@/lib/constants';
 
-const inter = Inter({ 
+const outfit = Outfit({
   subsets: ['latin'],
-  variable: '--font-inter',
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-outfit',
   display: 'swap',
 });
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-playfair',
   display: 'swap',
 });
@@ -81,7 +83,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${playfair.variable} font-sans antialiased safe-area-top`}>
+      <body className={`${outfit.variable} ${playfair.variable} font-sans antialiased safe-area-top grain-overlay`}>
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />

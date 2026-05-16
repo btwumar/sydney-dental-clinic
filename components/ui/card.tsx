@@ -8,7 +8,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     <div
       ref={ref}
       className={cn(
-        'rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md',
+        'rounded-xl border border-charcoal-100 bg-white shadow-sm transition-all duration-300 hover:shadow-md',
         className
       )}
       {...props}
@@ -34,7 +34,7 @@ const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingEleme
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn('text-2xl font-semibold text-gray-900', className)}
+      className={cn('text-2xl font-semibold text-charcoal-900 font-display tracking-tight', className)}
       {...props}
     />
   )
@@ -46,7 +46,7 @@ const CardDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLPara
   ({ className, ...props }, ref) => (
     <p
       ref={ref}
-      className={cn('text-gray-600', className)}
+      className={cn('text-charcoal-500', className)}
       {...props}
     />
   )
